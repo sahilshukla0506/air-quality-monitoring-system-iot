@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+arduino_secrets.h
+thingProperties.h
+*.bin
+*.elf
+.pio/
+.vscode/

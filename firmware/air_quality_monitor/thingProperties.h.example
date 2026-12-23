@@ -1,0 +1,31 @@
+// Template for Arduino IoT Cloud generated thingProperties.h
+// Replace DEVICE_LOGIN_NAME with your own Arduino IoT Cloud Device ID.
+
+#include <ArduinoIoTCloud.h>
+#include <Arduino_ConnectionHandler.h>
+
+const char DEVICE_LOGIN_NAME[] = "YOUR_DEVICE_ID";
+const char SSID[]              = SECRET_SSID;
+const char PASS[]              = SECRET_OPTIONAL_PASS;
+const char DEVICE_KEY[]        = SECRET_DEVICE_KEY;
+
+void onTemperatureChange();
+void onHumidityChange();
+void onAirqualityChange();
+void onMessageChange();
+
+float temperature;
+float humidity;
+float airquality;
+String message;
+
+void initProperties() {
+  ArduinoCloud.setBoardId(DEVICE_LOGIN_NAME);
+  ArduinoCloud.setSecretDeviceKey(DEVICE_KEY);
+  ArduinoCloud.addProperty(temperature, READ, ON_CHANGE, NULL);
+  ArduinoCloud.addProperty(humidity, READ, ON_CHANGE, NULL);
+  ArduinoCloud.addProperty(airquality, READ, ON_CHANGE, NULL);
+  ArduinoCloud.addProperty(message, READ, ON_CHANGE, NULL);
+}
+
+WiFiConnectionHandler ArduinoIoTPreferredConnection(SSID, PASS);
